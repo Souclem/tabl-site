@@ -1,0 +1,321 @@
+/* La page d'un partage (partage.html), aux couleurs de l'app
+   (app/lib/theme/tokens.dart) : sur un téléphone, l'écran d'une liste, sa
+   carte en haut et la feuille qui monte dessus ; sur un ordinateur, la
+   liste à gauche, la carte à droite. Aucun style écrit dans la page : la
+   CSP (`_headers`) refuse les attributs `style`. */
+
+.page-partage {
+  --papier: #fff;
+  --creux: #f3eee6;
+  --encre: #1a1714;
+  --sur-encre: #fff;
+  min-height: 100vh;
+}
+.page-partage .haut { padding: 16px 20px 12px; }
+.page-partage .haut .logo { font-size: 24px; }
+/* La carte prend sa place. */
+.avec-carte .haut { display: none; }
+
+#contenu {
+  max-width: 640px;
+  margin: 0 auto;
+  /* La barre du bas ne cache jamais la dernière adresse. */
+  padding-bottom: calc(150px + env(safe-area-inset-bottom));
+}
+
+/* La carte : l'image de Mapbox, réchauffée aux couleurs du papier
+   (TablImagesListes.teinteCarte, multipliée). Elle reste en haut, la
+   feuille passe dessus ; sous elle, de quoi glisser l'arrondi sans cacher
+   ni un repère ni la mention de Mapbox. */
+.carte {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding-bottom: 26px;
+  background: var(--creux);
+}
+.carte img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.feuille {
+  position: relative;
+  padding: 4px 16px 0;
+  background: var(--fond);
+}
+.avec-carte .feuille {
+  margin-top: -26px;
+  padding-top: 24px;
+  border-radius: 26px 26px 0 0;
+}
+
+/* Le nom, qui partage, combien d'adresses. */
+.titre-partage { padding: 0 4px; }
+.page-partage .titre-partage h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.page-partage .titre-partage h1.long { font-size: 23px; }
+.titre-partage .sous-titre { margin: 6px 0 0; font-size: 15px; color: var(--texte-doux); }
+.titre-partage .par {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--texte-detail);
+}
+.titre-partage .par span { min-width: 0; overflow-wrap: anywhere; }
+.titre-partage .par b { font-weight: 600; color: var(--texte); }
+
+/* Une tête : la photo, ou l'initiale. */
+.tete {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9d2c0;
+}
+.tete-initiale {
+  display: inline-grid;
+  place-items: center;
+  color: #93421f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Les adresses, comme dans l'app (TablCarteAdresse). */
+.adresses {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.adresse {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 22px;
+  background: var(--papier);
+  color: var(--texte);
+}
+.adresse:hover { color: var(--texte); }
+.vignette {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
+  background: var(--creux);
+}
+.vignette img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+/* Le même numéro que son repère sur la carte. */
+.numero {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--encre);
+  color: var(--sur-encre);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.vignette img + .numero { position: absolute; top: 5px; left: 5px; }
+.adresse-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.adresse .nom {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.adresse .detail { font-size: 12.5px; font-weight: 600; color: var(--texte-detail); overflow-wrap: anywhere; }
+.adresse .mot { margin-top: 3px; font-size: 13.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.ressentis { letter-spacing: 2px; }
+.ressentis-grands { font-size: 26px; }
+.note {
+  flex: none;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.note small { font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: var(--texte-detail); }
+
+/* Beaucoup d'adresses, dans plusieurs villes. */
+.puces { display: flex; gap: 8px; margin: 18px -16px 0; padding: 2px 16px; overflow-x: auto; scrollbar-width: none; }
+.puce {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--papier);
+  color: var(--texte);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.puce[aria-pressed="true"] { background: var(--encre); color: var(--sur-encre); }
+.puce:focus-visible { outline: 2px solid var(--braise); outline-offset: 2px; }
+.ville h2 { margin: 26px 4px 0; font-size: 17px; font-weight: 600; }
+.ville h2 span { font-weight: 400; color: var(--texte-detail); }
+.ville .adresses { margin-top: 10px; }
+
+/* Un restaurant partagé seul. */
+.fiche {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--papier);
+}
+.fiche p { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.fiche .lieu { color: var(--texte-doux); }
+.avis { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.page-partage .aller { width: 100%; min-height: 52px; margin-top: 12px; background: var(--encre); color: var(--sur-encre); font-size: 16px; }
+.icone-aller { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+/* Lu par VoiceOver et TalkBack, pas montré. */
+.pour-lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Introuvable, ou une erreur. */
+.vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 72px 28px 24px;
+  text-align: center;
+}
+.page-partage .vide h1 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.vide p { margin: 0; font-size: 15px; color: var(--texte-detail); }
+.vide .bouton { margin-top: 8px; min-height: 48px; padding: 0 24px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.icone-vide {
+  width: 72px;
+  height: 72px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--papier);
+  fill: none;
+  stroke: var(--texte-detail);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sans-script { padding: 0 20px; text-align: center; color: var(--texte-detail); }
+
+/* En attendant : des formes grises à la place de ce qui arrive. */
+.attente { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
+.reflet { border-radius: 22px; background: #ece6dc; animation: reflet 1.2s ease-in-out infinite alternate; }
+.reflet-titre { width: 60%; height: 34px; margin: 10px 0; border-radius: 12px; }
+.reflet-ligne { height: 100px; }
+@keyframes reflet { from { opacity: 1; } to { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .reflet { animation: none; } }
+
+/* « Ouvrir dans Tabl » sur un téléphone, « Installer Tabl » ailleurs. */
+.installer-barre {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 16px calc(8px + env(safe-area-inset-bottom));
+  background: var(--papier);
+  box-shadow: 0 -1px 0 rgba(26, 23, 20, 0.08);
+}
+.installer-barre .bouton { width: 100%; max-width: 420px; }
+.lien-installer { min-height: 44px; color: var(--texte); }
+.lien-installer:hover { color: var(--texte); }
+#ouvrir { display: none; }
+@media (pointer: coarse) {
+  .ouvrable #ouvrir { display: flex; }
+}
+/* Sans « Ouvrir » : « Installer » est le bouton. */
+.page-partage:not(.ouvrable) .lien-installer { min-height: 52px; background: var(--braise); color: #fff; }
+@media (pointer: fine) {
+  .page-partage .lien-installer { min-height: 52px; background: var(--braise); color: #fff; }
+}
+
+/* Ordinateur : la liste à gauche, la carte à droite, qui reste. */
+@media (min-width: 960px) {
+  .page-partage .haut, .avec-carte .haut { display: block; max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
+  .page-partage .haut .logo { font-size: 28px; }
+  .avec-carte #contenu {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 40px;
+    max-width: 1200px;
+    padding: 0 32px 64px;
+  }
+  .avec-carte .feuille { order: -1; margin-top: 0; padding: 0; border-radius: 0; }
+  .avec-carte .carte { top: 24px; padding: 0; overflow: hidden; border-radius: 26px; }
+  .page-partage .titre-partage h1 { font-size: 40px; }
+  .page-partage .titre-partage h1.long { font-size: 30px; }
+  .puces { flex-wrap: wrap; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .installer-barre { top: 18px; right: max(32px, calc((100vw - 1200px) / 2 + 32px)); bottom: auto; left: auto; padding: 0; background: none; box-shadow: none; }
+  .page-partage .installer-barre .lien-installer { width: auto; min-height: 44px; }
+  #contenu { padding-bottom: 64px; }
+}
+
+/* La nuit de l'app (theme/tokens.dart, TablMatiere.nuit). */
+@media (prefers-color-scheme: dark) {
+  .page-partage {
+    color-scheme: dark;
+    --fond: #06080c;
+    --papier: #221c17;
+    --creux: #3a322a;
+    --encre: #f5f0e8;
+    --sur-encre: #15120f;
+    --texte: #f5f0e8;
+    --texte-doux: rgba(245, 240, 232, 0.8);
+    --texte-detail: rgba(245, 240, 232, 0.66);
+    --braise: #e07a55;
+  }
+  .page-partage .bouton-braise,
+  .page-partage:not(.ouvrable) .lien-installer { color: #15120f; background: #e07a55; }
+  .reflet { background: #221c17; }
+  /* La carte reste de jour, un peu plus douce ; elle ne se mêle plus au fond. */
+  .carte { background: #dcd7cf; }
+  .carte img { mix-blend-mode: normal; filter: brightness(0.86); }
+}
+@media (prefers-color-scheme: dark) and (pointer: fine) {
+  .page-partage .lien-installer { color: #15120f; background: #e07a55; }
+}
